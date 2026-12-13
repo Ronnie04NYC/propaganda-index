@@ -580,3 +580,206 @@ export const QUESTIONS: (Question & {category:string; explanation:string})[] = [
   }
 ];
 export const MAX_SCORE = QUESTIONS.length * 10;
+
+export const WEEKLY_EDITIONS = [{id:"2026-12-07",label:"December 7–13, 2026",questions:[
+  {
+    "id": 200,
+    "category": "Weekly case studies",
+    "text": "A circulating TIME cover purports to announce its 2026 person of the year. Which check is most direct?",
+    "options": [
+      {
+        "text": "Search TIME's official publication archive",
+        "score": 0
+      },
+      {
+        "text": "Count reposts",
+        "score": 10
+      },
+      {
+        "text": "Inspect the typography alone",
+        "score": 10
+      },
+      {
+        "text": "Ask whether the choice seems plausible",
+        "score": 10
+      }
+    ],
+    "explanation": "Lead Stories reported a fabricated cover on December 10. The publisher's own archive is a direct check.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  },
+  {
+    "id": 201,
+    "category": "Weekly case studies",
+    "text": "Clips purport to show NYPD officers arresting ICE agents. What is the strongest verification method?",
+    "options": [
+      {
+        "text": "Trust uniforms",
+        "score": 10
+      },
+      {
+        "text": "Trust the caption",
+        "score": 10
+      },
+      {
+        "text": "Reject all police footage",
+        "score": 10
+      },
+      {
+        "text": "Trace the earliest upload and seek independent footage or records",
+        "score": 0
+      }
+    ],
+    "explanation": "Lead Stories reported synthetic clips on December 9. Provenance and corroboration matter.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  },
+  {
+    "id": 202,
+    "category": "Weekly case studies",
+    "text": "A report attributed to Task & Purpose appears on a lookalike website. What should you check?",
+    "options": [
+      {
+        "text": "The number of shares",
+        "score": 10
+      },
+      {
+        "text": "Whether the story fits your politics",
+        "score": 10
+      },
+      {
+        "text": "The authentic publisher domain and archive",
+        "score": 0
+      },
+      {
+        "text": "The logo alone",
+        "score": 10
+      }
+    ],
+    "explanation": "A December 9 fact check identified a clone website.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  },
+  {
+    "id": 203,
+    "category": "Weekly case studies",
+    "text": "A sensational quotation attributed to John Fetterman originates on a satire page. What is warranted?",
+    "options": [
+      {
+        "text": "Treat reposts as confirmation",
+        "score": 10
+      },
+      {
+        "text": "Do not treat satire as a verified quotation",
+        "score": 0
+      },
+      {
+        "text": "Accept it if funny",
+        "score": 10
+      },
+      {
+        "text": "Assume every quotation is fake",
+        "score": 10
+      }
+    ],
+    "explanation": "Lead Stories identified the claim as satire on December 10.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  },
+  {
+    "id": 204,
+    "category": "Weekly case studies",
+    "text": "A video of a student damaging a teacher's phone is described as spontaneous. What would establish that context?",
+    "options": [
+      {
+        "text": "Original creator information and evidence of whether it was staged",
+        "score": 0
+      },
+      {
+        "text": "The acting looks convincing",
+        "score": 10
+      },
+      {
+        "text": "The comments agree",
+        "score": 10
+      },
+      {
+        "text": "The clip is short",
+        "score": 10
+      }
+    ],
+    "explanation": "A December 8 fact check identified a staged skit.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  },
+  {
+    "id": 205,
+    "category": "Weekly case studies",
+    "text": "A viral video attributed to a German parliamentarian has been altered. What comparison is most useful?",
+    "options": [
+      {
+        "text": "Compare political reactions",
+        "score": 10
+      },
+      {
+        "text": "Count views",
+        "score": 10
+      },
+      {
+        "text": "Check only the resolution",
+        "score": 10
+      },
+      {
+        "text": "Compare the clip against the original recording",
+        "score": 0
+      }
+    ],
+    "explanation": "Lead Stories reported altered footage on December 11.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  },
+  {
+    "id": 206,
+    "category": "Weekly case studies",
+    "text": "A screenshot attributes a post to Jensen Huang. What evidence best verifies authorship?",
+    "options": [
+      {
+        "text": "The author's wealth",
+        "score": 10
+      },
+      {
+        "text": "The number of likes",
+        "score": 10
+      },
+      {
+        "text": "The original account and its posting history",
+        "score": 0
+      },
+      {
+        "text": "The screenshot layout",
+        "score": 10
+      }
+    ],
+    "explanation": "A December 10 fact check challenged the attribution using account history.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  },
+  {
+    "id": 207,
+    "category": "Weekly case studies",
+    "text": "A video attributed to Marco Rubio comes from a parody account. What should you conclude?",
+    "options": [
+      {
+        "text": "The statement is true if widely shared",
+        "score": 10
+      },
+      {
+        "text": "The account is not sufficient evidence of an authentic statement",
+        "score": 0
+      },
+      {
+        "text": "The statement is official",
+        "score": 10
+      },
+      {
+        "text": "All parody is malicious",
+        "score": 10
+      }
+    ],
+    "explanation": "Lead Stories identified a parody source on December 10.",
+    "source": "https://leadstories.com/hoax-alert/2026/12/"
+  }
+]}];
