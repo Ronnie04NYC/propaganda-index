@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { QUESTIONS, MAX_SCORE, APP_URL, EDITION } from './constants';
+import { QUESTIONS, MAX_SCORE, APP_URL, EDITION, WEEKLY_EDITIONS } from './constants';
 import { QuizState, Option, AnalysisResult, LeaderboardEntry } from './types';
 import { analyzeResults } from './services/geminiService';
 import { Button } from './components/Button';
 import { IdentityGlyph } from './components/IdentityGlyph';
 
 const App: React.FC = () => {
+  const [weeklyAnswers, setWeeklyAnswers] = useState<Record<number, number>>({});
+  const weekly = WEEKLY_EDITIONS[WEEKLY_EDITIONS.length - 1];
   const [state, setState] = useState<QuizState>({
     currentQuestionIndex: 0,
     answers: [],
@@ -349,6 +351,17 @@ const App: React.FC = () => {
           </div>
         )}
 
+        {state.status === 'intro' && <section className="mt-8 border border-cyber-blue p-4 md:p-6 font-mono">
+          <h2 className="text-cyber-blue text-xl mb-2">PEI WEEKLY // {weekly.label}</h2>
+          <p className="text-gray-400 text-sm mb-4">Current-event practice, separate from the foundational score. Cases are based on published fact checks; review the linked source after answering.</p>
+          {weekly.questions.map(q => <div key={q.id} className="mb-6 border-b border-gray-800 pb-4">
+            <h3 className="mb-3">{q.text}</h3>
+            {q.options.map((o,i) => <button key={i} disabled={weeklyAnswers[q.id] !== undefined} onClick={() => setWeeklyAnswers(prev => ({...prev,[q.id]:i}))} className="block w-full text-left border border-gray-700 p-2 mb-2 disabled:opacity-70">{o.text}{weeklyAnswers[q.id] === i ? ' [SELECTED]' : ''}</button>)}
+            {weeklyAnswers[q.id] !== undefined && <div className="text-sm text-gray-300"><p>{q.options[weeklyAnswers[q.id]].score === 0 ? 'Correct.' : 'Best answer: '+q.options.find(o => o.score === 0)?.text}</p><p>{q.explanation}</p><a href={q.source} target="_blank" rel="noopener noreferrer" className="text-cyber-blue underline">Source: Lead Stories, December 2026 archive</a></div>}
+          </div>)}
+          <p>Practice score: {weekly.questions.filter(q => weeklyAnswers[q.id] !== undefined && q.options[weeklyAnswers[q.id]].score === 0).length} / {Object.keys(weeklyAnswers).length} answered</p>
+          <Button onClick={() => setWeeklyAnswers({})} variant="secondary">RESET WEEKLY PRACTICE</Button>
+        </section>}
         {/* LEADERBOARD / LIVE LEDGER */}
         <div id="live-ledger" className="mt-12 border-t border-gray-800 pt-8">
           <div className="flex items-center gap-4 mb-6">
