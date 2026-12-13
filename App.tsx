@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { QUESTIONS, MAX_SCORE, APP_URL } from './constants';
+import { QUESTIONS, MAX_SCORE, APP_URL, EDITION } from './constants';
 import { QuizState, Option, AnalysisResult, LeaderboardEntry } from './types';
 import { analyzeResults } from './services/geminiService';
 import { Button } from './components/Button';
@@ -69,16 +69,16 @@ const App: React.FC = () => {
 
   const getExposureLevel = (score: number) => {
     const percentage = (score / MAX_SCORE) * 100;
-    if (percentage < 20) return { text: "CRITICAL THINKER", color: "text-cyber-blue", bg: "bg-cyber-blue", border: "border-cyber-blue" };
-    if (percentage < 50) return { text: "MODERATELY INFLUENCED", color: "text-cyber-yellow", bg: "bg-cyber-yellow", border: "border-cyber-yellow" };
-    if (percentage < 80) return { text: "HIGHLY PROGRAMMED", color: "text-orange-500", bg: "bg-orange-500", border: "border-orange-500" };
-    return { text: "MAXIMUM PROPAGANDA", color: "text-cyber-pink", bg: "bg-cyber-pink", border: "border-cyber-pink" };
+    if (percentage < 20) return { text: "FEWER MISSED ITEMS", color: "text-cyber-blue", bg: "bg-cyber-blue", border: "border-cyber-blue" };
+    if (percentage < 50) return { text: "SOME MISSED ITEMS", color: "text-cyber-yellow", bg: "bg-cyber-yellow", border: "border-cyber-yellow" };
+    if (percentage < 80) return { text: "MORE PRACTICE NEEDED", color: "text-orange-500", bg: "bg-orange-500", border: "border-orange-500" };
+    return { text: "FOUNDATIONAL PRACTICE NEEDED", color: "text-cyber-pink", bg: "bg-cyber-pink", border: "border-cyber-pink" };
   };
 
   const handleShare = async () => {
     if (!analysis) return;
     const level = getExposureLevel(state.score).text;
-    const shareText = `PROPAGANDA EXPOSURE INDEX\n\nSCORE: ${state.score}/${MAX_SCORE}\nCLASS: ${analysis.title}\nSTATUS: ${level}\n\nTest your programming:\n${APP_URL}`;
+    const shareText = `PROPAGANDA EXPOSURE INDEX\n\nSCORE: ${state.score}/${MAX_SCORE}\nEDITION: ${EDITION}\nCLASS: ${analysis.title}\nSTATUS: ${level}\n\nTest your reasoning:\n${APP_URL}`;
     
     try {
       await navigator.clipboard.writeText(shareText);
@@ -92,7 +92,7 @@ const App: React.FC = () => {
   const shareToSocial = (platform: string) => {
     if (!analysis) return;
     const level = getExposureLevel(state.score).text;
-    const text = `I scored ${state.score}/${MAX_SCORE} on the Propaganda Exposure Index.\nClass: ${analysis.title}\nStatus: ${level}`;
+    const text = `I scored ${state.score}/${MAX_SCORE} on the Propaganda Exposure Index (${EDITION}).\nClass: ${analysis.title}\nStatus: ${level}`;
     const url = APP_URL;
 
     let link = "";
@@ -145,15 +145,15 @@ const App: React.FC = () => {
             <div className="prose prose-invert font-mono mb-6 md:mb-8">
               <h2 className="text-lg md:text-xl text-cyber-pink mb-4">&gt; INITIALIZING_SEQUENCE</h2>
               <p className="mb-4 text-gray-300 text-sm md:text-base">
-                The world is a stage, and the script is written by algorithms, corporations, and legacy media empires. 
-                Are you a player or an NPC?
+                Information can be shaped by institutions, individuals, incentives and algorithms. 
+                How do you evaluate the evidence?
               </p>
               <p className="mb-4 text-gray-300 text-sm md:text-base">
-                This diagnostic tool consists of <span className="text-cyber-yellow">14 targeted inquiries</span> designed to penetrate your ideological firewall.
+                This diagnostic tool consists of <span className="text-cyber-yellow">{QUESTIONS.length} targeted inquiries</span> designed to test evidence-based reasoning.
                 This is an experimental educational quiz, not a validated psychological assessment. Results reflect the selected answers, not your political identity.
               </p>
               <div className="bg-black/50 p-4 border-l-4 border-cyber-pink text-xs md:text-sm text-gray-400">
-                <strong className="text-cyber-pink">WARNING:</strong> Results may cause existential dread or aggressive denial. Proceed with an open mind.
+                <strong className="text-cyber-pink">NOTE:</strong> Higher scores indicate more missed reasoning questions, not measured propaganda exposure.
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -296,6 +296,17 @@ const App: React.FC = () => {
                 </div>
              </div>
 
+             <section className="border border-gray-700 p-4 mb-6 font-mono text-sm">
+              <h3 className="text-cyber-blue mb-3">REASONING PROFILE // {EDITION}</h3>
+              <p className="text-gray-400 mb-3">Percent correct by category. Three items per category; exploratory, not validated.</p>
+              {Array.from(new Set(QUESTIONS.map(q => q.category))).map(category => {
+                const items = QUESTIONS.filter(q => q.category === category);
+                const correct = state.answers.filter(a => items.some(q => q.id === a.questionId) && a.selectedOption.score === 0).length;
+                return <p key={category} className="mb-2">{category}: {correct}/{items.length} ({Math.round(correct / items.length * 100)}%)</p>;
+              })}
+              <h3 className="text-cyber-blue mt-6 mb-3">ANSWER REVIEW</h3>
+              {QUESTIONS.map(q => <details key={q.id} className="mb-3 border-b border-gray-800 pb-2"><summary>{q.text}</summary><p className="text-gray-300 mt-2">Your answer: {state.answers.find(a => a.questionId === q.id)?.selectedOption.text}</p><p className="text-cyber-green">Best answer: {q.options.find(o => o.score === 0)?.text}</p><p className="text-gray-400">{q.explanation}</p></details>)}
+             </section>
              {/* ACTION CENTER */}
              <div className="grid grid-cols-1 gap-4">
                 
@@ -363,9 +374,9 @@ const App: React.FC = () => {
                        {entry.classification}
                      </div>
                      <div className={`col-span-3 text-right text-[10px] ${
-                       entry.status === 'CRITICAL THINKER' ? 'text-cyber-blue' :
-                       entry.status === 'MODERATELY INFLUENCED' ? 'text-cyber-yellow' :
-                       entry.status === 'HIGHLY PROGRAMMED' ? 'text-orange-500' :
+                       entry.status === 'FEWER MISSED ITEMS' ? 'text-cyber-blue' :
+                       entry.status === 'SOME MISSED ITEMS' ? 'text-cyber-yellow' :
+                       entry.status === 'MORE PRACTICE NEEDED' ? 'text-orange-500' :
                        'text-cyber-pink'
                      }`}>
                        {entry.status}
@@ -379,7 +390,7 @@ const App: React.FC = () => {
       </main>
 
       <div className="absolute bottom-0 right-0 p-4 opacity-40 font-mono text-xs pointer-events-none text-cyber-green">
-        🖖🏼 // v1.0
+        🖖🏼 // v2.0 preview
       </div>
     </div>
   );
